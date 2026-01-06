@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Background Remover</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Background<span class="gradient-text">Remover</span></h1>
+            <p>Upload an image to remove the background instantly using AI.</p>
+        </header>
+
+        <main>
+            <div class="upload-section" id="drop-zone">
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <div class="upload-content">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <p>Drag & drop an image here, or <span class="highlight">click to browse</span></p>
+                    <p class="sub-text">Supports PNG, JPG, JPEG</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="toggle-group">
+                    <label>Mode:</label>
+                    <div class="toggle-options">
+                        <input type="radio" name="mode" id="mode-fast" value="fast" checked>
+                        <label for="mode-fast">Fast</label>
+                        <input type="radio" name="mode" id="mode-hq" value="high-quality">
+                        <label for="mode-hq">High Quality</label>
+                    </div>
+                </div>
+                <button id="process-btn" disabled>Remove Background</button>
+            </div>
+
+            <div id="result-section" class="hidden">
+                <div class="preview-container">
+                    <div class="image-card">
+                        <h3>Original</h3>
+                        <img id="original-preview" src="" alt="Original Image">
+                    </div>
+                    <div class="image-card">
+                        <h3>Processed</h3>
+                        <div class="loader hidden" id="loader"></div>
+                        <img id="processed-preview" src="" alt="Processed Image">
+                    </div>
+                </div>
+                <div class="actions">
+                    <a id="download-btn" class="button secondary" download="removed-bg.png">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download Image
+                    </a>
+                    <button id="reset-btn" class="button ghost">Start Over</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Rembg AI</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
